@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --emerald-deep: #064e3b;
+  --emerald-rich: #047857;
+  --gold-accent: #c59b27;
+  --ivory-bg: #faf8f4;
+  --ink-dark: #0f172a;
+}
+
+body {
+  background-color: var(--ivory-bg);
+  color: var(--ink-dark);
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+/* Subtle Islamic-inspired 8-point geometric lattice overlay */
+.pattern-geometric {
+  background-image:
+    radial-gradient(rgba(197, 155, 39, 0.14) 1px, transparent 1px),
+    radial-gradient(rgba(6, 78, 59, 0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+  background-position: 0 0, 16px 16px;
+}
+
+.gold-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(197, 155, 39, 0.7), transparent);
+}
