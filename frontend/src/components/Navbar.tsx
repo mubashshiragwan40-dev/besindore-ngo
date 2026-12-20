@@ -25,7 +25,9 @@ export default function Navbar() {
       {/* Slim Top Utility Strip */}
       <div className="bg-slate-950 text-slate-300 text-[11px] py-2 px-4">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          <span>Buniyad Educational Society • Khajrana, Indore, MP 452016</span>
+          <span>
+            Buniyad Educational Society • 49, Zakariya Colony, Khajrana, Indore, MP 452016
+          </span>
           <div className="flex items-center gap-4">
             <a
               href="tel:+919329868777"

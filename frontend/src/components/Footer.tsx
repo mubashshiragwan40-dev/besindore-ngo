@@ -49,7 +49,7 @@ export default function Footer() {
           </p>
           <p className="flex items-start gap-2 text-slate-400">
             <MapPin className="h-4 w-4 text-teal-400 shrink-0 mt-0.5" />
-            <span>34, Doulat Bagh, Jhalariya Road, Khajrana, Indore, MP 452016</span>
+            <span>49, Zakariya Colony, Jhalariya Main Road, Khajrana, Indore, MP 452016</span>
           </p>
           <p className="flex items-center gap-2 text-slate-400">
             <Phone className="h-4 w-4 text-teal-400 shrink-0" />
@@ -57,7 +57,7 @@ export default function Footer() {
           </p>
           <p className="flex items-center gap-2 text-slate-400">
             <Mail className="h-4 w-4 text-teal-400 shrink-0" />
-            <span>buniyadeducationalsociety0180@gmail.com</span>
+            <span>buniyadeducationalsociety777@gmail.com</span>
           </p>
         </div>
       </div>

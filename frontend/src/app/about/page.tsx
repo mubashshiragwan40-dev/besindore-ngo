@@ -100,7 +100,7 @@ async function AboutContent() {
                 <div>
                   <p className="font-bold text-slate-950">Khajrana, Indore (MP)</p>
                   <p className="text-xs text-slate-600">
-                    34, Doulat Bagh, Jhalariya Road, 452016
+                    49, Zakariya Colony, Jhalariya Main Road, 452016
                   </p>
                 </div>
               </div>

@@ -81,8 +81,8 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-slate-900">Address</p>
                   <p className="text-xs text-slate-600 mt-0.5">
-                    34, Doulat Bagh, Jhalariya Road, Khajrana, Dist.- Indore, Madhya
-                    Pradesh 452016
+                    49, Zakariya Colony, Jhalariya Main Road, Khajrana, Dist.- Indore,
+                    Madhya Pradesh 452016
                   </p>
                 </div>
               </div>
@@ -102,7 +102,7 @@ export default function ContactPage() {
                 <div>
                   <p className="font-semibold text-slate-900">Email</p>
                   <p className="text-xs text-slate-600 mt-0.5 break-all">
-                    buniyadeducationalsociety0180@gmail.com
+                    buniyadeducationalsociety777@gmail.com
                   </p>
                 </div>
               </div>
