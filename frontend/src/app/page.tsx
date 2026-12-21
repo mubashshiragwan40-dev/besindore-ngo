@@ -24,6 +24,8 @@ import DonateBox from "@/components/DonateBox";
 import SafeImage from "@/components/SafeImage";
 import { fetchCauses, fetchNews, RAZORPAY_URL } from "@/lib/api";
 
+const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:5001";
+
 const FALLBACK_CAUSES = [
   {
     id: 1,
@@ -137,7 +139,7 @@ const IMPACT_TIERS = [
   },
 ];
 
-const GALLERY_PREVIEW = [
+const GALLERY_PREVIEW_FALLBACKS = [
   {
     id: 1,
     title: "Academy & Annual Functions",
@@ -148,21 +150,40 @@ const GALLERY_PREVIEW = [
     id: 2,
     title: "Road Safety Awareness",
     tag: "Indore Drive",
-    src: "/images/gallery-road-1.jpg",
+    src: "/images/gallery-4.jpg",
   },
   {
     id: 3,
     title: "Classroom & Learning",
     tag: "Education",
-    src: "/images/gallery-edu-1.jpg",
+    src: "/images/gallery-1.jpg",
   },
   {
     id: 4,
     title: "Health & Medicine Camps",
     tag: "Healthcare",
-    src: "/images/gallery-health-1.jpg",
+    src: "/images/gallery-2.jpg",
   },
 ];
+
+interface GalleryAlbumApi {
+  id: number;
+  event_year?: number;
+  title?: string;
+  cover_image_url?: string;
+  photos?: Array<{ image_url?: string }>;
+}
+
+async function fetchHomeGalleryAlbums(): Promise<GalleryAlbumApi[]> {
+  try {
+    const res = await fetch(`${API_BASE}/api/gallery`, { cache: "no-store" });
+    if (!res.ok) return [];
+    const json = await res.json();
+    return json?.success && Array.isArray(json.data) ? json.data : [];
+  } catch {
+    return [];
+  }
+}
 
 function getCauseIcon(category: string) {
   const key = category.toLowerCase();
@@ -250,6 +271,52 @@ async function HomeCausesSection() {
           </article>
         );
       })}
+    </div>
+  );
+}
+
+async function HomeGallerySection() {
+  const apiAlbums = await fetchHomeGalleryAlbums();
+
+  const items = GALLERY_PREVIEW_FALLBACKS.map((slot, index) => {
+    const album = apiAlbums[index];
+    const firstPhotoSrc =
+      album?.photos?.[0]?.image_url || album?.cover_image_url || slot.src;
+
+    return {
+      id: album?.id ?? slot.id,
+      title: album?.title || slot.title,
+      tag: album?.event_year ? `Year ${album.event_year}` : slot.tag,
+      src: firstPhotoSrc,
+    };
+  });
+
+  return (
+    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      {items.map((item) => (
+        <Link
+          key={item.id}
+          href="/gallery"
+          className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-md transition"
+        >
+          <div className="overflow-hidden">
+            <SafeImage
+              src={item.src}
+              alt={item.title}
+              label={item.title}
+              className="h-44 w-full object-cover group-hover:scale-105 transition duration-300"
+            />
+          </div>
+          <div className="p-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
+              {item.tag}
+            </span>
+            <h3 className="text-sm font-bold text-slate-950 mt-0.5">
+              {item.title}
+            </h3>
+          </div>
+        </Link>
+      ))}
     </div>
   );
 }
@@ -523,32 +590,13 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {GALLERY_PREVIEW.map((item) => (
-              <Link
-                key={item.id}
-                href="/gallery"
-                className="group rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-2xs hover:shadow-md transition"
-              >
-                <div className="overflow-hidden">
-                  <SafeImage
-                    src={item.src}
-                    alt={item.title}
-                    label={item.title}
-                    className="h-44 w-full object-cover group-hover:scale-105 transition duration-300"
-                  />
-                </div>
-                <div className="p-4">
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-amber-700">
-                    {item.tag}
-                  </span>
-                  <h3 className="text-sm font-bold text-slate-950 mt-0.5">
-                    {item.title}
-                  </h3>
-                </div>
-              </Link>
-            ))}
-          </div>
+          <Suspense
+            fallback={
+              <div className="text-sm text-slate-500 py-6">Loading gallery preview...</div>
+            }
+          >
+            <HomeGallerySection />
+          </Suspense>
         </section>
 
         {/* 6. Latest News & Updates */}
